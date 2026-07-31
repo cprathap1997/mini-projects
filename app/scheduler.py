@@ -2,21 +2,19 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import date
 import logging
 
-# ✅ Logging setup
+from app import db
+from app.models import Friend
+from app.mail_service import send_birthday_email  # ✅ import properly
+
+# Logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# ✅ Scheduler instance
 scheduler = BackgroundScheduler()
 
 
-def check_birthdays():
-    from app import create_app, db   # lazy import (avoids circular import)
-    from app.models import Friend
-
-    app = create_app()
-
-    with app.app_context():
+def check_birthdays(app):  # ✅ accept app as parameter
+    with app.app_context():  # ✅ use existing app
         try:
             today = date.today()
 
@@ -28,8 +26,6 @@ def check_birthdays():
             ).all()
 
             if friends:
-                logger.info("-------------------------------------")
-                logger.info("Today's Birthdays")
                 logger.info("-------------------------------------")
 
                 for f in friends:
@@ -44,6 +40,7 @@ def check_birthdays():
                         logger.error("Email failed.")
 
                     logger.info("-------------------------------------")
+
             else:
                 logger.info("No birthdays today.")
 
@@ -54,11 +51,11 @@ def check_birthdays():
             return []
 
 
-def start_scheduler():
+def start_scheduler(app):  # ✅ accept app here too
     if not scheduler.running:
         scheduler.add_job(
-            func=check_birthdays,
-            trigger="interval",   # DEV mode
+            func=lambda: check_birthdays(app),  # ✅ pass app
+            trigger="interval",
             minutes=1,
             id="birthday_job",
             replace_existing=True

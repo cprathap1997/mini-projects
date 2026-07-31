@@ -138,7 +138,6 @@ def edit_friend(id):
 @bp.route("/delete/<int:id>")
 def delete_friend(id):
     friend = Friend.query.get_or_404(id)
-
     friend_name = friend.name
 
     db.session.delete(friend)
@@ -146,8 +145,10 @@ def delete_friend(id):
 
     flash(f"{friend_name} data was deleted successfully!", "success")
 
-    # Redirect back to same page with query params
-    return redirect(request.referrer or url_for("main.friends"))
+    # ✅ Use next parameter (safe redirect)
+    next_page = request.args.get("next")
+
+    return redirect(next_page or url_for("main.friends"))
 ############################################################################################
 
 from datetime import date, timedelta

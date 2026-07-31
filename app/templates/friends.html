@@ -98,10 +98,8 @@ body {
                class="btn btn-warning btn-sm">
                 ✏️ Edit
             </a>
-            <a href="{{ url_for('main.delete_friend', id=f.id) }}"
-               class="btn btn-danger btn-sm"
-               onclick="return confirm('Are you sure you want to delete {{ f.name }}?');">
-                🗑 Delete
+            <a href="{{ url_for('main.delete_friend', id=friend.id, next=request.url) }}">
+                Delete
             </a>
         </td>
     </tr>
