@@ -64,7 +64,7 @@ def add_friend():
 
             # After saving go to Home page
             return redirect(
-                url_for("main.home")
+                url_for("main.add_friend")
             )
 
         except Exception as e:
@@ -192,14 +192,3 @@ def dashboard():
         upcoming=upcoming
     )
 
-# from flask import Blueprint
-
-# main_bp = Blueprint("main", __name__)
-
-# @main_bp.route("/")
-# def home():
-#     return "Home Working ✅"
-
-# @main_bp.route("/dashboard")
-# def dashboard():
-#     return "Dashboard Working ✅"
