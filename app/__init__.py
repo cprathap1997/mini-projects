@@ -24,4 +24,3 @@ def create_app():
         start_scheduler()
     
     return app
-

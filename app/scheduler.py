@@ -33,17 +33,12 @@ def check_birthdays():
                 logger.info("-------------------------------------")
 
                 for f in friends:
-                    logger.info("Birthday found: %s", f.name)
-                    logger.info("Sending email...")
-
-                    success = send_birthday_email(f)
-
-                    if success:
-                        logger.info("Email sent successfully.")
-                    else:
-                        logger.error("Email failed.")
-
+                    logger.info("Name: %s", f.name)
+                    logger.info("Email: %s", f.email)
+                    logger.info("Birthday: %s", f.birthday)
+                    logger.info("Message: %s", f.message)
                     logger.info("-------------------------------------")
+
             else:
                 logger.info("No birthdays today.")
 

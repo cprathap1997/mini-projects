@@ -26,12 +26,12 @@ load_dotenv()  # 👈 loads .env file
 class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    # Mail settings
+    SECRET_KEY = os.getenv("SECRET_KEY")
+  
+
+    # Mail config (we'll use later)
     MAIL_SERVER = "smtp.gmail.com"
     MAIL_PORT = 587
     MAIL_USE_TLS = True
-
     MAIL_USERNAME = os.getenv("EMAIL_USER")
     MAIL_PASSWORD = os.getenv("EMAIL_PASS")
-
-    MAIL_DEFAULT_SENDER = os.getenv("EMAIL_USER")

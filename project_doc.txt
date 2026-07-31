@@ -248,3 +248,23 @@ def create_app():
     
     return app
 
+========================================================
+https://www.geeksforgeeks.org/artificial-intelligence/how-to-evaluate-llms/
+https://www.geeksforgeeks.org/artificial-intelligence/multi-agent-system-in-ai/
+Multi Agent System in AI - GeeksforGeeks
+Your All-in-One Learning Portal: GeeksforGeeks is a comprehensive educational platform that empowers learners across domains-spanning computer science and programming, school education, upskilling,...
+ 
+https://www.geeksforgeeks.org/blogs/what-is-crewai/
+What is CrewAI? - GeeksforGeeks
+Your All-in-One Learning Portal: GeeksforGeeks is a comprehensive educational platform that empowers learners across domains-spanning computer science and programming, school education, upskilling,...
+ 
+https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents-using-autogen/
+Building AI Agents using Autogen - GeeksforGeeks
+Your All-in-One Learning Portal: GeeksforGeeks is a comprehensive educational platform that empowers learners across domains-spanning computer science and programming, school education, upskilling,...
+ 
+https://www.geeksforgeeks.org/artificial-intelligence/model-context-protocol-mcp/
+ 
+everyone understand the concept 
+ 
+read that content and prepare a documentation
+ 
