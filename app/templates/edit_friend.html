@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Background */
+body {
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+}
+
+/* Card Styling */
+.form-card {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.form-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #343a40;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 8px;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+}
+</style>
+
+<div class="form-card">
+
+```
+<h2 class="form-title">✏️ Edit Friend</h2>
+
+<form method="POST">
+
+    <label>Name</label>
+    <input type="text" name="name" value="{{ friend.name }}" class="form-control mb-3">
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ friend.email }}" class="form-control mb-3">
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ friend.phone }}" class="form-control mb-3">
+
+    <label>Birthday</label>
+    <input type="date" name="birthday" value="{{ friend.birthday }}" class="form-control mb-3">
+
+    <label>Custom Message</label>
+    <textarea name="message" class="form-control mb-3" rows="3">{{ friend.message }}</textarea>
+
+    <button class="btn btn-primary">Update</button>
+
+</form>
+```
+
+</div>
+
+{% endblock %}

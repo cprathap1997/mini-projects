@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Celebration Background */
+body {
+    background-image: url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay to fix color mismatch */
+.overlay {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* Title */
+.dashboard-title {
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #343a40;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 18px rgba(0,0,0,0.15);
+}
+
+/* Table Styling */
+.table thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.table tr:hover {
+    background-color: #f1f3f5;
+}
+</style>
+
+<div class="container mt-4">
+<div class="overlay">
+
+<h2 class="dashboard-title">📊 Dashboard</h2>
+
+<div class="row">
+
+```
+<!-- Total Friends -->
+<div class="col-md-3">
+    <div class="card text-white bg-primary mb-3">
+        <div class="card-body text-center">
+            <h6>Total Friends</h6>
+            <h2>{{ total_friends }}</h2>
+        </div>
+    </div>
+</div>
+
+<!-- Today's Birthdays -->
+<div class="col-md-3">
+    <div class="card text-white bg-success mb-3">
+        <div class="card-body text-center">
+            <h6>Today's Birthdays</h6>
+            <h2>{{ todays_birthdays|length }}</h2>
+        </div>
+    </div>
+</div>
+
+<!-- Upcoming Birthdays -->
+<div class="col-md-6">
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="mb-3">🎂 Upcoming Birthdays</h5>
+
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Countdown</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for friend, days in upcoming %}
+                    <tr {% if days == 0 %} class="table-warning" {% endif %}>
+                        <td>{{ friend.name }}</td>
+                        <td>{{ friend.birthday.strftime('%d %b') }}</td>
+                        <td>
+                            {% if days == 0 %}
+                            <span class="badge bg-danger">Today 🎉</span>
+                            {% else %}
+                            {{ days }} days
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+```
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+    /* Add Friend Page Background */
+    body {
+
+        background-image: url("https://images.unsplash.com/photo-1511632765486-a01980e01a18");
+
+        background-size: cover;
+
+        background-position: center;
+
+        background-repeat: no-repeat;
+
+        background-attachment: fixed;
+
+    }
+
+
+    /* Form Card */
+    .friend-card {
+
+        background: rgba(255,255,255,0.92);
+
+        padding: 35px;
+
+        border-radius: 20px;
+
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+
+    }
+
+
+    /* Heading */
+    .friend-card h2 {
+
+        text-align: center;
+
+        color: #444;
+
+        font-weight: 700;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    /* Emoji Buttons */
+    .emoji-btn {
+
+        font-size: 22px;
+
+        margin-right: 5px;
+
+        border-radius: 10px;
+
+        transition: 0.3s;
+
+    }
+
+
+    .emoji-btn:hover {
+
+        transform: scale(1.2);
+
+        background-color: #ffe4ec;
+
+    }
+
+
+</style>
+
+
+
+
+<div class="container mt-5">
+
+
+    <div class="friend-card">
+
+
+
+        <h2>
+            Add Friend & Family 🎂
+        </h2>
+
+
+
+
+        <form method="POST" autocomplete="off">
+
+
+
+            <!-- Name -->
+
+            <label class="form-label">
+                Friend Name 👤
+            </label>
+
+
+            <input 
+                type="text" 
+                name="name" 
+                placeholder="Enter name" 
+                class="form-control mb-3"
+                autocomplete="off"
+                required>
+
+
+
+
+
+            <!-- Email -->
+
+            <label class="form-label">
+                Email Address 📧
+            </label>
+
+
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Enter email" 
+                class="form-control mb-3"
+                autocomplete="off"
+                required>
+
+
+
+
+
+            <!-- Phone -->
+
+            <label class="form-label">
+                Phone Number 📱
+            </label>
+
+
+            <input 
+                type="text" 
+                name="phone" 
+                placeholder="Enter phone number" 
+                class="form-control mb-3"
+                autocomplete="off"
+                required>
+
+
+
+
+
+            <!-- Birthday -->
+
+            <label class="form-label">
+                Birthday Date 🎂
+            </label>
+
+
+            <input 
+                type="date" 
+                name="birthday" 
+                class="form-control mb-3"
+                required>
+
+
+
+
+
+
+            <!-- Message -->
+
+            <label class="form-label">
+                Birthday Message 💌
+            </label>
+
+
+            <textarea 
+
+                id="message"
+
+                name="message"
+
+                placeholder="Write your birthday wish..."
+
+                class="form-control mb-3"
+
+                rows="5"
+
+                autocomplete="off"
+
+                required>
+
+            </textarea>
+
+
+
+
+
+            <!-- Emoji Picker -->
+
+            <label class="form-label">
+
+                Add Emoji 🎉
+
+            </label>
+
+
+
+            <div class="mb-4">
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('🎂')">
+
+                    🎂
+
+                </button>
+
+
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('🎉')">
+
+                    🎉
+
+                </button>
+
+
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('🎁')">
+
+                    🎁
+
+                </button>
+
+
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('❤️')">
+
+                    ❤️
+
+                </button>
+
+
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('🥳')">
+
+                    🥳
+
+                </button>
+
+
+
+
+                <button 
+                    type="button"
+                    class="btn btn-light emoji-btn"
+                    onclick="addEmoji('😊')">
+
+                    😊
+
+                </button>
+
+
+            </div>
+
+
+
+
+
+
+            <!-- Submit Button -->
+
+
+            <button class="btn btn-primary w-100">
+
+                Save Friend 🎉
+
+            </button>
+
+
+
+        </form>
+
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+function addEmoji(emoji) {
+
+
+    let messageBox = document.getElementById("message");
+
+
+    messageBox.value += emoji;
+
+
+    messageBox.focus();
+
+
+}
+
+
+</script>
+
+
+
+
+{% endblock %}

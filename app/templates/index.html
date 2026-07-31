@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* Background Styling */
+body {
+    background-image: url("https://images.unsplash.com/photo-1513151233558-d860c5398176");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay */
+.overlay {
+    background: rgba(0, 0, 0, 0.65);
+    padding: 50px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Gradient Animated Title */
+.running-text {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid white;
+
+    animation: typing 4s steps(30, end),
+               blink 0.8s infinite,
+               gradientMove 5s infinite linear;
+
+    font-size: 2.5rem;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #ff4e50,
+        #f9d423,
+        #24c6dc,
+        #ff4e50
+    );
+
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Gradient Animation */
+@keyframes gradientMove {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+/* Typing Animation */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* Cursor Blink */
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+
+/* Description Styling */
+.description {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* All Description Text White */
+.description p {
+    color: white;
+}
+
+
+/* Buttons */
+.btn {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+</style>
+
+
+<div class="container mt-5">
+
+    <div class="overlay">
+
+
+        <!-- Animated Title -->
+        <h2 class="running-text">
+            Welcome to Birthday Wisher 🎂
+        </h2>
+
+
+        <!-- Description -->
+        <div class="description">
+
+            <p>
+                Never miss a birthday again! 🎉
+            </p>
+
+            <p>
+                This application helps you remember and celebrate your friends' or family's special days.
+            </p>
+
+            <p>
+                Store birthdays, personalize messages, and automatically send wishes via email.
+            </p>
+
+            <p>
+                Simple, smart, and thoughtful — all in one place.
+            </p>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div>
+
+            <a href="/add" class="btn btn-primary">
+                Add Friend
+            </a>
+
+            <a href="/friends" class="btn btn-success">
+                View Friends
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

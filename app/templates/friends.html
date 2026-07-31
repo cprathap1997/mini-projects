@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* Page Background */
+body {
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+}
+
+/* Header Styling */
+.page-header {
+    font-weight: bold;
+    color: #343a40;
+}
+
+/* Card Container */
+.card-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Table Styling */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f3f5;
+    transition: 0.2s;
+}
+
+/* Buttons */
+.btn {
+    margin-right: 5px;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+/* Alert Styling */
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+}
+</style>
+
+<div class="card-container">
+
+```
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-header">👥 All Friends</h2>
+    <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+        Home
+    </a>
+</div>
+
+<!-- Total Count -->
+<div class="alert alert-info">
+    Total Friends: {{ friends|length }}
+</div>
+
+<!-- Table -->
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th>No.</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for f in friends %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td><strong>{{ f.name }}</strong></td>
+        <td>{{ f.email }}</td>
+        <td>
+            <a href="{{ url_for('main.edit_friend', id=f.id) }}"
+               class="btn btn-warning btn-sm">
+                ✏️ Edit
+            </a>
+            <a href="{{ url_for('main.delete_friend', id=f.id) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Are you sure you want to delete {{ f.name }}?');">
+                🗑 Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+```
+
+</div>
+
+{% endblock %}

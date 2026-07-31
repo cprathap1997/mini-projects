@@ -1,0 +1,39 @@
+/* General */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+}
+
+/* Table */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Highlight today */
+.today-row {
+    background-color: #fff3cd !important;
+}
+
+/* Search box */
+.search-box {
+    border-radius: 10px;
+    padding: 10px;
+}
